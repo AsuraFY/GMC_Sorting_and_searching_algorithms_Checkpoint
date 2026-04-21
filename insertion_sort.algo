@@ -1,0 +1,23 @@
+ALGORITHM insertion_sort
+VAR
+cards : array[1..100] of integer
+n : integer
+
+BEGIN
+// INPUT: An array of integers
+Read(cards, n)
+// Sort the array using insertion sort
+FOR i := 2 TO n DO
+    key := cards[i]
+    j := i - 1
+    WHILE (j >= 1) AND (cards[j] > key) DO
+        cards[j + 1] := cards[j]
+        j := j - 1
+    END_WHILE
+    cards[j + 1] := key
+END_FOR
+// OUTPUT: The sorted array
+FOR i := 1 TO n DO
+    Write(cards[i])
+END_FOR
+END
